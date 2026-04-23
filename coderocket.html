@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CodeRocket — Full Stack in 6 Months</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04040f;--surface:rgba(255,255,255,0.03);--surface2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#f0f0ff;--muted:#7070a0;--accent:#7dd3fc;--accent2:#a78bfa;
+  --grad:linear-gradient(135deg,#7dd3fc,#a78bfa);
+  --font:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(125,211,252,0.25)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(125,211,252,0.2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1.1rem 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(4,4,15,0.7);backdrop-filter:blur(20px)}
+.logo{font-size:1.1rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);flex-shrink:0}
+.nav-links{display:flex;gap:2.5rem;font-size:.82rem;color:var(--muted);letter-spacing:.01em}
+.nav-links a:hover{color:var(--text);transition:.2s}
+.nav-cta{font-size:.82rem;font-weight:600;padding:.5rem 1.25rem;border-radius:6px;border:1px solid var(--border2);color:var(--accent);letter-spacing:.02em;transition:.2s}
+.nav-cta:hover{background:rgba(125,211,252,0.08)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:8rem 6% 5rem;position:relative}
+.hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:0;left:20%;width:400px;height:300px;background:radial-gradient(ellipse,rgba(125,211,252,0.07) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.4rem 1rem;border-radius:100px;margin-bottom:2rem}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:1.5rem}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:500px;margin:0 auto 3rem;line-height:1.8}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:5rem}
+.btn-p{background:var(--grad);color:#04040f;font-weight:700;font-size:.88rem;padding:.8rem 1.8rem;border-radius:6px;border:none;cursor:pointer;transition:.2s;letter-spacing:.01em}
+.btn-p:hover{opacity:.88;transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--text);font-size:.88rem;padding:.8rem 1.8rem;border-radius:6px;border:1px solid var(--border2);cursor:pointer;transition:.2s}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+.hero-metrics{display:flex;gap:4rem;justify-content:center;flex-wrap:wrap;padding-top:3rem;border-top:1px solid var(--border)}
+.metric-num{font-size:2.2rem;font-weight:800;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.metric-label{font-size:.75rem;color:var(--muted);letter-spacing:.04em;margin-top:.15rem}
+
+/* SECTION BASE */
+section{padding:7rem 6%}
+.s-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.s-title{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:.75rem}
+.s-sub{color:var(--muted);font-size:.95rem;max-width:480px;line-height:1.8}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:march 30s linear infinite}
+.marquee-inner span{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 2.5rem}
+.marquee-inner span.dot{color:var(--accent);padding:0;font-size:.5rem}
+@keyframes march{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* FEATURES */
+#why{background:var(--bg)}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:4rem}
+.feature-cell{background:var(--surface);padding:2rem;transition:.3s;position:relative;overflow:hidden}
+.feature-cell::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:.3s}
+.feature-cell:hover::before{opacity:.04}
+.feature-cell:hover{background:var(--surface2)}
+.f-num{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:1.25rem}
+.f-title{font-size:.95rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.f-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
+
+/* CURRICULUM */
+#curriculum{background:var(--bg);border-top:1px solid var(--border)}
+.month-nav{display:flex;gap:.35rem;flex-wrap:wrap;margin:2.5rem 0}
+.m-tab{font-size:.78rem;font-weight:600;padding:.45rem 1rem;border-radius:5px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:.2s;letter-spacing:.02em}
+.m-tab.active{background:rgba(125,211,252,0.1);border-color:var(--accent);color:var(--accent)}
+.m-tab:hover:not(.active){border-color:var(--border2);color:var(--text)}
+.m-panel{display:none}
+.m-panel.active{display:block}
+.m-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.5rem}
+.m-tag{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.m-name{font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.wk{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:.2s}
+.wk:hover{border-color:var(--border2)}
+.wk-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem}
+.day{display:flex;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.day:last-of-type{border:none}
+.d-label{font-size:.7rem;font-weight:700;color:var(--muted);min-width:28px;padding-top:.1rem}
+.d-topic{font-size:.82rem;color:var(--text)}
+.rest{font-size:.72rem;color:var(--muted);font-style:italic;margin-top:.75rem;padding:.3rem .75rem;background:rgba(167,139,250,0.07);border-radius:4px;display:inline-block;letter-spacing:.02em}
+
+/* LIVE EDITOR */
+#playground{background:var(--bg);border-top:1px solid var(--border)}
+.editor-wrap{margin-top:3rem;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.editor-bar{background:var(--surface2);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.editor-dots{display:flex;gap:.4rem}
+.editor-dots span{width:10px;height:10px;border-radius:50%}
+.ed-red{background:#ff5f57}.ed-yel{background:#febc2e}.ed-grn{background:#28c840}
+.lang-select{display:flex;gap:.35rem}
+.lang-btn{font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:.3rem .75rem;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.lang-btn.active{background:rgba(125,211,252,0.1);border-color:var(--accent);color:var(--accent)}
+.editor-body{display:grid;grid-template-columns:1fr 1fr;min-height:380px}
+.code-pane{position:relative;border-right:1px solid var(--border)}
+.line-nums{position:absolute;left:0;top:0;bottom:0;width:40px;background:rgba(0,0,0,0.2);padding:1.25rem .5rem;font-family:'JetBrains Mono','Fira Code',monospace;font-size:.75rem;color:var(--muted);line-height:1.65;text-align:right;user-select:none;overflow:hidden;border-right:1px solid var(--border)}
+#code-input{width:100%;height:100%;background:rgba(0,0,0,0.35);border:none;outline:none;color:#c9d1d9;font-family:'JetBrains Mono','Fira Code',monospace;font-size:.82rem;line-height:1.65;padding:1.25rem 1rem 1.25rem 50px;resize:none;tab-size:2}
+.out-pane{background:#fff;display:flex;flex-direction:column}
+.out-label{background:var(--surface2);padding:.5rem 1rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+#output-frame{flex:1;border:none;background:#fff}
+#py-output{flex:1;background:#0d1117;color:#58a6ff;font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:1.25rem;line-height:1.7;overflow:auto;white-space:pre-wrap;display:none}
+.editor-footer{background:var(--surface2);padding:.75rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.run-btn{font-size:.8rem;font-weight:700;padding:.5rem 1.25rem;border-radius:5px;background:var(--grad);color:#04040f;border:none;cursor:pointer;letter-spacing:.04em;transition:.2s}
+.run-btn:hover{opacity:.85}
+.ai-btn{font-size:.8rem;font-weight:600;padding:.5rem 1.25rem;border-radius:5px;border:1px solid var(--border2);background:transparent;color:var(--accent2);cursor:pointer;transition:.2s;letter-spacing:.02em}
+.ai-btn:hover{background:rgba(167,139,250,0.08)}
+.editor-hint{font-size:.73rem;color:var(--muted);margin-left:auto}
+.ai-response{background:rgba(167,139,250,0.06);border-top:1px solid var(--border);padding:1.25rem 1.5rem;font-size:.83rem;color:var(--text);line-height:1.8;display:none;max-height:200px;overflow-y:auto}
+.ai-response.show{display:block}
+.ai-thinking{color:var(--muted);font-style:italic}
+
+/* PRICING */
+#pricing{background:var(--bg);border-top:1px solid var(--border)}
+.pricing-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:720px;margin:4rem auto 0}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:2.5rem;position:relative;transition:.3s}
+.price-card:hover{border-color:var(--border2)}
+.price-card.best{border-color:rgba(125,211,252,0.3);background:rgba(125,211,252,0.03)}
+.best-tag{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--grad);color:#04040f;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.3rem 1.1rem;border-radius:0 0 8px 8px;white-space:nowrap}
+.p-plan{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.p-price{font-size:3.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.p-price sup{font-size:1.2rem;vertical-align:top;margin-top:.7rem;display:inline-block;font-weight:600}
+.p-price sub{font-size:.9rem;font-weight:400;color:var(--muted);margin-left:.15rem}
+.p-desc{font-size:.82rem;color:var(--muted);margin:1rem 0 1.75rem;line-height:1.7}
+.p-feats{list-style:none;margin-bottom:2rem}
+.p-feats li{display:flex;gap:.75rem;align-items:flex-start;font-size:.83rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.p-feats li:last-child{border:none}
+.ck{color:var(--accent);font-weight:700;font-size:.9rem;flex-shrink:0}
+.ck.no{color:rgba(255,255,255,0.2)}
+.btn-enroll{width:100%;padding:.85rem;border-radius:7px;font-weight:700;font-size:.88rem;cursor:pointer;border:none;transition:.2s;letter-spacing:.02em}
+.btn-enroll.grad{background:var(--grad);color:#04040f}
+.btn-enroll.out{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.btn-enroll:hover{opacity:.85;transform:translateY(-1px)}
+.pricing-note{text-align:center;font-size:.78rem;color:var(--muted);margin-top:1.5rem}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg);border-top:1px solid var(--border)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-top:3.5rem}
+.testi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:.2s}
+.testi:hover{border-color:var(--border2)}
+.stars{font-size:.8rem;color:#fbbf24;letter-spacing:.05em;margin-bottom:1rem}
+.testi p{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.testi-info{display:flex;align-items:center;gap:.75rem}
+.av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#04040f;flex-shrink:0}
+.av-name{font-size:.85rem;font-weight:700;letter-spacing:-.01em}
+.av-role{font-size:.72rem;color:var(--muted)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 6%;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center}
+.f-logo{font-size:1rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:.4rem}
+footer nav{position:static;border:none;background:transparent;backdrop-filter:none;padding:0;gap:2rem;font-size:.8rem;color:var(--muted);width:auto}
+footer nav a:hover{color:var(--text)}
+.f-copy{font-size:.74rem;color:var(--muted)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:.65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* URGENCY */
+.urgency{margin:0 6% 6rem;border:1px solid rgba(125,211,252,0.15);border-radius:14px;padding:3rem;text-align:center;background:rgba(125,211,252,0.03)}
+.urgency h2{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem}
+.urgency p{color:var(--muted);font-size:.9rem;margin-bottom:2rem}
+.countdown{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.cd-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1.25rem;text-align:center;min-width:72px}
+.cd-n{font-size:1.8rem;font-weight:800;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
+.cd-l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="logo-dot"></span>CodeRocket</div>
+  <div class="nav-links">
+    <a href="#why">Features</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#playground">Practice</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Enroll →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>180-Day Full Stack Program · Next cohort May 1st</div>
+    <h1>Become a <em>Full Stack</em><br>Developer in 6 Months</h1>
+    <p class="hero-sub">Structured daily lessons. Real projects. Python, React, databases and deployment — all in one focused program.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-p">Start Learning →</a>
+      <a href="#curriculum" class="btn-s">See the Curriculum</a>
+    </div>
+    <div class="hero-metrics">
+      <div><div class="metric-num">6</div><div class="metric-label">Months</div></div>
+      <div><div class="metric-num">150+</div><div class="metric-label">Coding Days</div></div>
+      <div><div class="metric-num">12+</div><div class="metric-label">Projects Built</div></div>
+      <div><div class="metric-num">₹0</div><div class="metric-label">Prior Exp Needed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Python</span><span class="dot">◆</span><span>HTML & CSS</span><span class="dot">◆</span><span>JavaScript</span><span class="dot">◆</span><span>React</span><span class="dot">◆</span><span>FastAPI</span><span class="dot">◆</span><span>SQL</span><span class="dot">◆</span><span>Git & GitHub</span><span class="dot">◆</span><span>REST APIs</span><span class="dot">◆</span><span>Deployment</span><span class="dot">◆</span><span>Stripe Payments</span><span class="dot">◆</span><span>Auth & JWT</span><span class="dot">◆</span>
+    <span>Python</span><span class="dot">◆</span><span>HTML & CSS</span><span class="dot">◆</span><span>JavaScript</span><span class="dot">◆</span><span>React</span><span class="dot">◆</span><span>FastAPI</span><span class="dot">◆</span><span>SQL</span><span class="dot">◆</span><span>Git & GitHub</span><span class="dot">◆</span><span>REST APIs</span><span class="dot">◆</span><span>Deployment</span><span class="dot">◆</span><span>Stripe Payments</span><span class="dot">◆</span><span>Auth & JWT</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="why" class="reveal">
+  <div class="s-label">Why CodeRocket</div>
+  <div class="s-title">Engineered for<br>Real Results</div>
+  <div class="feature-grid">
+    <div class="feature-cell"><div class="f-num">01</div><div class="f-title">Daily Structure</div><div class="f-desc">Mon–Sat with clear daily topics. Sundays off. No guesswork, just open and code.</div></div>
+    <div class="feature-cell"><div class="f-num">02</div><div class="f-title">Python First</div><div class="f-desc">Learn logic with the world's most beginner-friendly language before jumping to web.</div></div>
+    <div class="feature-cell"><div class="f-num">03</div><div class="f-title">Full Stack Coverage</div><div class="f-desc">Frontend, backend, databases, auth, deployment — nothing left out.</div></div>
+    <div class="feature-cell"><div class="f-num">04</div><div class="f-title">Live Code Practice</div><div class="f-desc">Write and run HTML, CSS and JavaScript directly in your browser on this site.</div></div>
+    <div class="feature-cell"><div class="f-num">05</div><div class="f-title">AI Code Helper</div><div class="f-desc">Stuck on code? Get instant AI-powered explanations and fixes without leaving the page.</div></div>
+    <div class="feature-cell"><div class="f-num">06</div><div class="f-title">Certificate</div><div class="f-desc">Complete all 6 months and earn a verifiable certificate to showcase to employers.</div></div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum" class="reveal">
+  <div class="s-label">The Roadmap</div>
+  <div class="s-title">6 Months.<br>Day by Day.</div>
+  <div class="s-sub">Every day has a clear topic. Every week builds on the last. Sundays are sacred — rest and review.</div>
+  <div class="month-nav">
+    <button class="m-tab active" onclick="showM(0)">Month 1</button>
+    <button class="m-tab" onclick="showM(1)">Month 2</button>
+    <button class="m-tab" onclick="showM(2)">Month 3</button>
+    <button class="m-tab" onclick="showM(3)">Month 4</button>
+    <button class="m-tab" onclick="showM(4)">Month 5</button>
+    <button class="m-tab" onclick="showM(5)">Month 6</button>
+  </div>
+
+  <div id="m0" class="m-panel active">
+    <div class="m-head"><span class="m-tag">Month 1</span><span class="m-name">Python Fundamentals</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Setup Python, print() & variables</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Data types: int, float, string, bool</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Input, casting, string methods</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Operators: arithmetic, comparison, logical</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">if / elif / else conditions</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Project: Simple calculator CLI</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">While loops & for loops</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Lists — indexing, slicing</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Tuples and sets</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Dictionaries — keys, values, methods</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Nested data structures</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Project: Student grade tracker</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Functions: def, return, params</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Scope, *args, **kwargs</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Recursion basics</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">File I/O: read and write</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Error handling: try/except</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Project: File-based contact book</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Capstone</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">OOP: Classes, objects, __init__</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Inheritance & method overriding</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Modules, imports, pip packages</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Project planning & design</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Build: CLI To-Do App</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Polish, test & submit project</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="m1" class="m-panel">
+    <div class="m-head"><span class="m-tag">Month 2</span><span class="m-name">HTML, CSS & Git</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1 — HTML</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">HTML structure, tags, boilerplate</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Headings, paragraphs, links, images</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Lists, tables, forms</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Semantic HTML5 elements</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">HTML accessibility basics</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build a personal HTML bio page</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2 — CSS</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Selectors, colors, units</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Box model, margin, padding</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Flexbox deep dive</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">CSS Grid layout</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Responsive design & media queries</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build: Landing page clone</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3 — Git</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Git: init, add, commit, status</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Branches, merge, conflicts</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">GitHub: push, pull, clone</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Pull requests & code review</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">GitHub Pages deployment</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Push landing page to GitHub</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Capstone</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">CSS animations & transitions</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">CSS variables</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Project planning</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Build: Portfolio website Day 1</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Build: Portfolio website Day 2</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Deploy & submit portfolio</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="m2" class="m-panel">
+    <div class="m-head"><span class="m-tag">Month 3</span><span class="m-name">JavaScript</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1 — JS Core</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Variables, types, let/const/var</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Functions & arrow functions</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Arrays and array methods</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Objects and destructuring</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">DOM manipulation basics</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build: Interactive counter app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2 — DOM & APIs</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Event listeners: click, input</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Forms & JS validation</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">LocalStorage & SessionStorage</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Fetch API — calling external APIs</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Async/Await & Promises</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build: Weather app using API</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3 — Advanced JS</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Spread, rest, optional chaining</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Map, filter, reduce</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Closures & higher-order functions</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Error handling in JS</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Modules: import/export</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Refactor weather app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Capstone</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Project: Quiz Game kickoff</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Question logic & timer</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Scoring & leaderboard</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Styling & responsiveness</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Testing & bug fixes</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Deploy & submit quiz app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="m3" class="m-panel">
+    <div class="m-head"><span class="m-tag">Month 4</span><span class="m-name">React + FastAPI + Databases</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1 — React</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">React setup, components, JSX</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Props and useState hook</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">useEffect — side effects & APIs</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">React Router — multi-page apps</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Forms in React</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build: React todo app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2 — FastAPI</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">FastAPI setup, routes, GET/POST</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Pydantic models & validation</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Path params, query params</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">CORS & middleware</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Connect React to FastAPI</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Full stack notes app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3 — SQL</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">SQL: CREATE, INSERT, SELECT</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Joins, foreign keys</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">SQLAlchemy ORM with FastAPI</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Full CRUD via API</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Add DB to notes app</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Test endpoints with Postman</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Capstone</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Project: Blog platform design</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Backend: posts, users, auth</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Frontend: React blog UI</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">CRUD: create, edit, delete posts</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Polish & responsive design</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Deploy & submit blog project</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="m4" class="m-panel">
+    <div class="m-head"><span class="m-tag">Month 5</span><span class="m-name">Auth, Advanced Features & Third-Party APIs</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1 — Auth</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">JWT authentication theory</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Password hashing with bcrypt</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Login/register FastAPI endpoints</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Protected routes in React</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Token storage & refresh logic</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Add auth to your blog app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2 — Advanced React</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Context API & global state</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Custom hooks</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">useMemo & useCallback</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">File upload: React + FastAPI</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Search & filter features</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Add search to blog</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3 — APIs</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Stripe payments integration</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Email via SendGrid</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Cloudinary image hosting</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Environment variables security</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Rate limiting & API security</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Build: Stripe mini store</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Capstone</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Project: E-commerce listing</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Cart & checkout flow</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Stripe payment checkout</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Order confirmation emails</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">End-to-end testing</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Deploy & submit e-commerce app</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="m5" class="m-panel">
+    <div class="m-head"><span class="m-tag">Month 6</span><span class="m-name">Deployment, Capstone & Career</span></div>
+    <div class="week-grid">
+      <div class="wk"><div class="wk-label">Week 1 — Deploy</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Linux basics for servers</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Backend on Railway / Render</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">React on Vercel / Netlify</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Custom domains & SSL</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">CI/CD with GitHub Actions</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Deploy all previous projects live</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 2 — Final Project</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Plan your capstone project</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Database schema design</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Core backend APIs</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">Core frontend UI</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Connect frontend + backend</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Auth + full CRUD working</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 3 — Polish</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">UI polish & responsiveness</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">Error handling & edge cases</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Performance testing</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">README & documentation</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Deploy capstone live</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">Record walkthrough video</span></div>
+        <span class="rest">☽ Sunday — Rest & Review</span>
+      </div>
+      <div class="wk"><div class="wk-label">Week 4 — Career</div>
+        <div class="day"><span class="d-label">Mon</span><span class="d-topic">Developer resume writing</span></div>
+        <div class="day"><span class="d-label">Tue</span><span class="d-topic">LinkedIn & GitHub optimization</span></div>
+        <div class="day"><span class="d-label">Wed</span><span class="d-topic">Top 20 technical interview Qs</span></div>
+        <div class="day"><span class="d-label">Thu</span><span class="d-topic">DSA: arrays, strings, recursion</span></div>
+        <div class="day"><span class="d-label">Fri</span><span class="d-topic">Mock interview practice</span></div>
+        <div class="day"><span class="d-label">Sat</span><span class="d-topic">🎓 Graduation & Certificate</span></div>
+        <span class="rest">🎉 Sunday — You made it. Rest forever.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE PLAYGROUND -->
+<section id="playground" class="reveal">
+  <div class="s-label">Live Practice</div>
+  <div class="s-title">Write Code.<br>See It Run. Right Here.</div>
+  <div class="s-sub">No installs. No setup. Just type and hit Run. Use AI Help if you get stuck.</div>
+
+  <div class="editor-wrap" style="margin-top:2.5rem">
+    <div class="editor-bar">
+      <div class="editor-dots"><span class="ed-red"></span><span class="ed-yel"></span><span class="ed-grn"></span></div>
+      <div class="lang-select">
+        <button class="lang-btn active" onclick="setLang('html')">HTML</button>
+        <button class="lang-btn" onclick="setLang('js')">JavaScript</button>
+        <button class="lang-btn" onclick="setLang('css')">HTML + CSS</button>
+      </div>
+    </div>
+    <div class="editor-body">
+      <div class="code-pane">
+        <div class="line-nums" id="lnums">1</div>
+        <textarea id="code-input" spellcheck="false" oninput="updateLines()" onkeydown="handleTab(event)"></textarea>
+      </div>
+      <div class="out-pane">
+        <div class="out-label">Output</div>
+        <iframe id="output-frame"></iframe>
+        <div id="py-output"></div>
+      </div>
+    </div>
+    <div class="editor-footer">
+      <button class="run-btn" onclick="runCode()">▶ Run</button>
+      <button class="ai-btn" onclick="askAI()">✦ AI Help</button>
+      <span class="editor-hint">Tab = indent · Ctrl+Enter = run</span>
+    </div>
+    <div class="ai-response" id="ai-box"><span id="ai-text"></span></div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urgency reveal">
+  <h2>Early Bird — 30% Off</h2>
+  <p>Next cohort starts May 1st. Lock in your spot before the timer hits zero.</p>
+  <div class="countdown">
+    <div class="cd-box"><span class="cd-n" id="cd-d">07</span><div class="cd-l">Days</div></div>
+    <div class="cd-box"><span class="cd-n" id="cd-h">14</span><div class="cd-l">Hours</div></div>
+    <div class="cd-box"><span class="cd-n" id="cd-m">32</span><div class="cd-l">Mins</div></div>
+    <div class="cd-box"><span class="cd-n" id="cd-s">09</span><div class="cd-l">Secs</div></div>
+  </div>
+  <a href="#pricing" class="btn-p" style="display:inline-block">Grab Discount →</a>
+</div>
+
+<!-- PRICING -->
+<section id="pricing" class="reveal">
+  <div class="s-label" style="text-align:center">Pricing</div>
+  <div class="s-title" style="text-align:center">Simple, Honest Pricing</div>
+  <div class="pricing-wrap">
+    <div class="price-card">
+      <div class="p-plan">Monthly</div>
+      <div class="p-price"><sup>₹</sup>400<sub>/mo</sub></div>
+      <div class="p-desc">Pay month to month. Cancel anytime. Access renewed each month for as long as you subscribe.</div>
+      <ul class="p-feats">
+        <li><span class="ck">✓</span><span>Full daily curriculum access</span></li>
+        <li><span class="ck">✓</span><span>Live code playground</span></li>
+        <li><span class="ck">✓</span><span>Discord community</span></li>
+        <li><span class="ck">✓</span><span>Monthly project reviews</span></li>
+        <li><span class="ck">✓</span><span>Certificate on completion</span></li>
+        <li><span class="ck no">✕</span><span style="color:var(--muted)">Lifetime access</span></li>
+      </ul>
+      <button class="btn-enroll out">Start Monthly — ₹400/mo</button>
+    </div>
+    <div class="price-card best">
+      <div class="best-tag">Best Value — One Time</div>
+      <div class="p-plan">Lifetime</div>
+      <div class="p-price"><sup>₹</sup>2,000</div>
+      <div class="p-desc">Pay once. Access everything forever — including all future curriculum updates and new projects.</div>
+      <ul class="p-feats">
+        <li><span class="ck">✓</span><span>Full daily curriculum access</span></li>
+        <li><span class="ck">✓</span><span>Live code playground</span></li>
+        <li><span class="ck">✓</span><span>Discord community (priority)</span></li>
+        <li><span class="ck">✓</span><span>All project reviews + feedback</span></li>
+        <li><span class="ck">✓</span><span>Certificate on completion</span></li>
+        <li><span class="ck">✓</span><span>Lifetime access + future updates</span></li>
+      </ul>
+      <button class="btn-enroll grad">Enroll Now — ₹2,000</button>
+    </div>
+  </div>
+  <p class="pricing-note">7-day money-back guarantee · Secure payment via Razorpay / UPI</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="reveal">
+  <div class="s-label">Student Stories</div>
+  <div class="s-title">Real Beginners.<br>Real Results.</div>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"I had zero coding knowledge. After Month 3 I built a working weather app and my friends couldn't believe it. The daily plan is genius — no decision fatigue, just open and code."</p>
+      <div class="testi-info"><div class="av">AK</div><div><div class="av-name">Arjun Kumar</div><div class="av-role">Engineering student, Jaipur</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"I failed 3 other courses because they were boring. CodeRocket's structure kept me going. By Month 5 I was building things I couldn't even imagine before enrolling."</p>
+      <div class="testi-info"><div class="av">PS</div><div><div class="av-name">Priya Sharma</div><div class="av-role">Commerce student, Delhi</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"The lifetime plan at ₹2,000 is insane value. I have 6 projects on GitHub and got my first freelance client before finishing Month 6. Absolutely changed my life."</p>
+      <div class="testi-info"><div class="av">RV</div><div><div class="av-name">Rohit Verma</div><div class="av-role">BCA student, Pune</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo"><span class="logo-dot"></span>CodeRocket</div>
+  <nav>
+    <a href="#why">Features</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#playground">Practice</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+  </nav>
+  <p class="f-copy">© 2026 CodeRocket. All rights reserved.</p>
+</footer>
+
+<script>
+/* ---- MONTH TABS ---- */
+function showM(i){
+  document.querySelectorAll('.m-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i));
+  document.querySelectorAll('.m-tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+}
+
+/* ---- SCROLL REVEAL ---- */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ---- COUNTDOWN ---- */
+(function(){
+  const end=new Date();end.setDate(end.getDate()+7);end.setHours(end.getHours()+14);
+  setInterval(()=>{
+    const d=end-new Date();if(d<=0)return;
+    document.getElementById('cd-d').textContent=String(Math.floor(d/86400000)).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0');
+  },1000);
+})();
+
+/* ---- EDITOR ---- */
+const starters={
+  html:`<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; background: #f0f4ff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }\n    .card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }\n    h1 { color: #7c3aed; }\n    button { background: #7c3aed; color: white; border: none; padding: .6rem 1.5rem; border-radius: 6px; cursor: pointer; font-size: 1rem; margin-top: 1rem; }\n  </style>\n</head>\n<body>\n  <div class="card">\n    <h1>Hello, CodeRocket! 🚀</h1>\n    <p>Edit this HTML and click Run</p>\n    <button onclick="alert('You\\'re a developer now!')">Click Me</button>\n  </div>\n</body>\n</html>`,
+  js:`// JavaScript Playground\n// Write JS below — output appears in the console area\n\nconst name = "CodeRocket";\nconst year = new Date().getFullYear();\n\nfunction greet(n) {\n  return \`Hello from \${n} in \${year}! 🚀\`;\n}\n\nconsole.log(greet(name));\n\n// Try: loops, arrays, DOM manipulation\nconst nums = [1, 2, 3, 4, 5];\nconst doubled = nums.map(n => n * 2);\nconsole.log("Doubled:", doubled);\n\nconsole.log("Sum:", nums.reduce((a,b) => a+b, 0));`,
+  css:`<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body { background: #0a0a1a; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: sans-serif; }\n    .box { width: 200px; height: 200px; background: linear-gradient(135deg, #7dd3fc, #a78bfa); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.1rem; transition: all .4s ease; cursor: pointer; }\n    .box:hover { transform: rotate(15deg) scale(1.1); border-radius: 50%; }\n  </style>\n</head>\n<body>\n  <div class="box">Hover me!</div>\n</body>\n</html>`
+};
+
+let curLang='html';
+const inp=document.getElementById('code-input');
+inp.value=starters.html;
+updateLines();
+
+function setLang(l){
+  curLang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(l==='css'?'css':l)));
+  inp.value=starters[l];
+  updateLines();
+  document.getElementById('py-output').style.display='none';
+  document.getElementById('output-frame').style.display='block';
+  if(l!=='js') runCode();
+}
+
+function updateLines(){
+  const n=inp.value.split('\n').length;
+  document.getElementById('lnums').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');
+}
+
+function handleTab(e){
+  if(e.key==='Tab'){e.preventDefault();const s=inp.selectionStart,end=inp.selectionEnd;inp.value=inp.value.substring(0,s)+'  '+inp.value.substring(end);inp.selectionStart=inp.selectionEnd=s+2;updateLines();}
+  if(e.ctrlKey&&e.key==='Enter'){runCode();}
+}
+
+function runCode(){
+  const code=inp.value;
+  const frame=document.getElementById('output-frame');
+  const pyOut=document.getElementById('py-output');
+
+  if(curLang==='html'||curLang==='css'){
+    pyOut.style.display='none';frame.style.display='block';
+    frame.srcdoc=code;
+  } else if(curLang==='js'){
+    pyOut.style.display='block';frame.style.display='none';
+    const logs=[];
+    const fakeConsole={log:(...a)=>logs.push(a.map(x=>typeof x==='object'?JSON.stringify(x,null,2):String(x)).join(' ')),error:(...a)=>logs.push('ERROR: '+a.join(' '))};
+    try{
+      const fn=new Function('console',code);
+      fn(fakeConsole);
+      pyOut.style.color='#58a6ff';
+      pyOut.textContent=logs.length?logs.join('\n'):'// No output. Use console.log() to see results.';
+    }catch(err){
+      pyOut.style.color='#ff7b7b';
+      pyOut.textContent='Error: '+err.message;
+    }
+  }
+}
+
+/* ---- AI HELP ---- */
+async function askAI(){
+  const box=document.getElementById('ai-box');
+  const txt=document.getElementById('ai-text');
+  box.classList.add('show');
+  txt.className='ai-thinking';
+  txt.textContent='✦ Analyzing your code...';
+
+  const code=inp.value;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'You are a friendly coding tutor for beginner students. Analyze the given code and provide: 1) What the code does in 1 sentence, 2) Any bugs or improvements in simple language, 3) One tip to make it better. Be concise, warm, and use simple words. No markdown formatting.',
+        messages:[{role:'user',content:`Here is my ${curLang} code:\n\n${code}\n\nPlease help me understand it and improve it.`}]
+      })
+    });
+    const data=await res.json();
+    txt.className='';
+    txt.textContent=data.content?.[0]?.text||'Could not get a response. Try again!';
+  }catch(e){
+    txt.className='';
+    txt.textContent='AI help is temporarily unavailable. Try checking your code manually — look for missing brackets, typos, or unclosed tags!';
+  }
+}
+
+runCode();
+</script>
+</body>
+</html>
